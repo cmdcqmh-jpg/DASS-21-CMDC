@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DASS-21 – Internal Reference</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.55;
+      background: #f9fafb;
+      color: #111827;
+    }
+    .cover, #result {
+      text-align: center;
+      padding: 32px 24px;
+      background: #eff6ff;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      border: 1px solid #bfdbfe;
+    }
+    .cover h1, #result h2 {
+      color: #1e40af;
+      margin-bottom: 16px;
+    }
+    .internal {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1e40af;
+      margin: 16px 0 24px;
+    }
+    .question {
+      margin: 28px 0;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .question-title {
+      font-weight: 600;
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    label:hover {
+      background: #f3f4f6;
+      border-color: #9ca3af;
+    }
+    input[type="radio"] {
+      accent-color: #3b82f6;
+      transform: scale(1.1);
+    }
+    button {
+      display: block;
+      margin: 24px auto;
+      padding: 14px 48px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      background: #1d4ed8;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover:not(:disabled) {
+      background: #1e40af;
+    }
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+    #sendWhatsApp {
+      background: #25D366;  /* WhatsApp green */
+    }
+    #sendWhatsApp:hover:not(:disabled) {
+      background: #128C7E;
+    }
+    #result {
+      display: none;
+    }
+    .score-box {
+      text-align: center;
+      padding: 18px;
+      margin: 20px 0;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .normal           { background: #ecfdf5; color: #065f46; }
+    .mild             { background: #fef3c7; color: #92400e; }
+    .moderate         { background: #fef08a; color: #854d0e; }
+    .severe           { background: #fecaca; color: #991b1b; }
+    .extremely-severe { background: #7f1d1d; color: white; }
+    .credit {
+      text-align: center;
+      margin: 80px 0 40px;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+    #questions-container { display: block; }
+    .note {
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin: 24px 0;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cover" id="intro">
+  <h1>DASS-21 問卷 (21題版)</h1>
+  <div class="internal">Internal reference for QMH OT (PSY).</div>
+  <p>請根據您<strong>過去一星期</strong>的情況，選擇最符合的答案。</p>
+  <p class="note">此工具僅供參考，不能代替專業臨床評估。</p>
+</div>
+
+<div id="questions-container">
+  <form id="dassForm">
+
+    <div class="question">
+      <div class="question-title">1. 我覺得很難讓自己安靜下來</div>
+      <div class="options">
+        <label><input type="radio" name="q1" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q1" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q1" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q1" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">2. 我感到口乾</div>
+      <div class="options">
+        <label><input type="radio" name="q2" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q2" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q2" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q2" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">3. 我好像不能再有任何愉快、舒暢的感覺</div>
+      <div class="options">
+        <label><input type="radio" name="q3" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q3" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q3" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q3" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">4. 我感到呼吸困難（例如不是做運動時也感到氣促或透不過氣來）</div>
+      <div class="options">
+        <label><input type="radio" name="q4" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q4" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q4" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q4" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">5. 我感到很難自動去開始工作</div>
+      <div class="options">
+        <label><input type="radio" name="q5" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q5" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q5" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q5" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">6. 我對事情往往作出過敏反應</div>
+      <div class="options">
+        <label><input type="radio" name="q6" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q6" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q6" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q6" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">7. 我感到顫抖（例如手震）</div>
+      <div class="options">
+        <label><input type="radio" name="q7" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q7" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q7" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q7" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">8. 我覺得自己消耗很多精神</div>
+      <div class="options">
+        <label><input type="radio" name="q8" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q8" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q8" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q8" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">9. 我憂慮一些令自己恐慌或出醜的場合</div>
+      <div class="options">
+        <label><input type="radio" name="q9" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q9" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q9" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q9" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">10. 我覺得自己對將來沒有甚麼可盼望</div>
+      <div class="options">
+        <label><input type="radio" name="q10" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q10" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q10" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q10" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">11. 我感到忐忑不安</div>
+      <div class="options">
+        <label><input type="radio" name="q11" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q11" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q11" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q11" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">12. 我感到很難放鬆自己</div>
+      <div class="options">
+        <label><input type="radio" name="q12" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q12" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q12" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q12" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">13. 我感到憂鬱沮喪</div>
+      <div class="options">
+        <label><input type="radio" name="q13" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q13" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q13" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q13" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">14. 我無法容忍任何阻礙我繼續工作的事情</div>
+      <div class="options">
+        <label><input type="radio" name="q14" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q14" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q14" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q14" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">15. 我感到快要恐慌了</div>
+      <div class="options">
+        <label><input type="radio" name="q15" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q15" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q15" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q15" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">16. 我對任何事也不能熱衷</div>
+      <div class="options">
+        <label><input type="radio" name="q16" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q16" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q16" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q16" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">17. 我覺得自己不怎麼配做人</div>
+      <div class="options">
+        <label><input type="radio" name="q17" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q17" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q17" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q17" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">18. 我發覺自己很容易被觸怒</div>
+      <div class="options">
+        <label><input type="radio" name="q18" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q18" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q18" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q18" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">19. 我察覺自己在沒有明顯的體力勞動時,也感到心律不正常</div>
+      <div class="options">
+        <label><input type="radio" name="q19" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q19" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q19" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q19" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">20. 我無緣無故地感到害怕</div>
+      <div class="options">
+        <label><input type="radio" name="q20" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q20" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q20" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q20" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <div class="question-title">21. 我感到生命毫無意義</div>
+      <div class="options">
+        <label><input type="radio" name="q21" value="0" required> 0 – 完全沒有</label>
+        <label><input type="radio" name="q21" value="1"> 1 – 有點影響 / 出現過少於一半時間</label>
+        <label><input type="radio" name="q21" value="2"> 2 – 中度影響 / 出現過超過一半時間</label>
+        <label><input type="radio" name="q21" value="3"> 3 – 非常影響 / 大部分時間都有</label>
+      </div>
+    </div>
+
+    <button type="submit">提交並查看結果</button>
+
+  </form>
+</div>
+
+<div id="result">
+  <h2>您的 DASS-21 結果（原始分數）</h2>
+
+  <div id="depression"  class="score-box"></div>
+  <div id="anxiety"     class="score-box"></div>
+  <div id="stress"      class="score-box"></div>
+
+  <div class="note">
+    <strong>臨床解釋注意事項：</strong><br>
+    以上為原始分數（每部分最高 21 分）。<br>
+    標準臨床使用通常將分數 ×2（變成 0–42 分範圍）後再判斷嚴重程度：<br><br>
+    <strong>抑鬱 ×2</strong>：正常 0–9 | 輕度 10–13 | 中度 14–20 | 嚴重 21–27 | 極度嚴重 28+<br>
+    <strong>焦慮 ×2</strong>：正常 0–7 | 輕度 8–9 | 中度 10–14 | 嚴重 15–19 | 極度嚴重 20+<br>
+    <strong>壓力 ×2</strong>：正常 0–14 | 輕度 15–18 | 中度 19–25 | 嚴重 26–33 | 極度嚴重 34+<br><br>
+    本結果僅供內部參考。如有需要，請由專業人員進一步評估。
+  </div>
+
+  <button id="restartBtn">重新開始測試</button>
+  <button id="sendWhatsApp">透過 WhatsApp 發送結果</button>
+</div>
+
+<div class="credit">
+  DASS-21 <br>
+  網頁實現僅供內部學習與參考使用 – QMH OT (PSY)
+</div>
+
+<script>
+const form = document.getElementById('dassForm');
+const questionsContainer = document.getElementById('questions-container');
+const resultDiv = document.getElementById('result');
+const restartBtn = document.getElementById('restartBtn');
+const sendWhatsAppBtn = document.getElementById('sendWhatsApp');
+
+let currentResults = {};
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const answers = {};
+  for (let i = 1; i <= 21; i++) {
+    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+    answers[`q${i}`] = selected ? Number(selected.value) : 0;
+  }
+
+  // Standard DASS-21 grouping
+  const depressionItems = [3,5,10,13,16,17,21];
+  const anxietyItems    = [2,4,7,9,15,19,20];
+  const stressItems     = [1,6,8,11,12,14,18];
+
+  const dep = depressionItems.reduce((sum, n) => sum + answers[`q${n}`], 0);
+  const anx = anxietyItems   .reduce((sum, n) => sum + answers[`q${n}`], 0);
+  const str = stressItems    .reduce((sum, n) => sum + answers[`q${n}`], 0);
+
+  function getSeverity(score, thresholds, labels) {
+    if (score <= thresholds[0]) return labels[0];
+    if (score <= thresholds[1]) return labels[1];
+    if (score <= thresholds[2]) return labels[2];
+    if (score <= thresholds[3]) return labels[3];
+    return labels[4];
+  }
+
+  const depSeverity = getSeverity(dep, [4,5,7,10], ["正常", "輕度", "中度", "嚴重", "極度嚴重"]);
+  const anxSeverity = getSeverity(anx, [3,4,7,9], ["正常", "輕度", "中度", "嚴重", "極度嚴重"]);
+  const strSeverity = getSeverity(str, [7,9,12,16], ["正常", "輕度", "中度", "嚴重", "極度嚴重"]);
+
+  document.getElementById('depression').innerHTML =
+    `抑鬱 (Depression)：${dep} 分 → ${depSeverity}`;
+  document.getElementById('depression').className = `score-box ${getClass(depSeverity)}`;
+
+  document.getElementById('anxiety').innerHTML =
+    `焦慮 (Anxiety)：${anx} 分 → ${anxSeverity}`;
+  document.getElementById('anxiety').className = `score-box ${getClass(anxSeverity)}`;
+
+  document.getElementById('stress').innerHTML =
+    `壓力 (Stress)：${str} 分 → ${strSeverity}`;
+  document.getElementById('stress').className = `score-box ${getClass(strSeverity)}`;
+
+  currentResults = { dep, depSeverity, anx, anxSeverity, str, strSeverity };
+
+  questionsContainer.style.display = 'none';
+  resultDiv.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+restartBtn.addEventListener('click', function() {
+  form.reset();
+  questionsContainer.style.display = 'block';
+  resultDiv.style.display = 'none';
+  document.getElementById('intro').scrollIntoView({ behavior: 'smooth' });
+});
+
+sendWhatsAppBtn.addEventListener('click', function() {
+  const { dep, depSeverity, anx, anxSeverity, str, strSeverity } = currentResults;
+  const now = new Date().toLocaleString('zh-HK');
+
+  const message = 
+`DASS-21 結果 (${now})
+
+抑鬱 Depression: ${dep} / 21 分 (${depSeverity})
+焦慮 Anxiety: ${anx} / 21 分 (${anxSeverity})
+壓力 Stress: ${str} / 21 分 (${strSeverity})`;
+
+  const encodedMessage = encodeURIComponent(message);
+  const waLink = `https://wa.me/85297258459?text=${encodedMessage}`;
+
+  window.open(waLink, '_blank');
+});
+
+function getClass(severity) {
+  const map = {
+    "正常": "normal",
+    "輕度": "mild",
+    "中度": "moderate",
+    "嚴重": "severe",
+    "極度嚴重": "extremely-severe"
+  };
+  return map[severity] || "normal";
+}
+</script>
+
+</body>
+</html>
